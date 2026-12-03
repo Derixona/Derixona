@@ -1,40 +1,66 @@
-# Ogaba Gabriel Eko’Owiocho #
+<div align="center">
 
-### Backend Developer · Cybersecurity Enthusiast ###
+# Ogaba Gabriel Eko’Owiocho
 
-**Building Systems. Understanding Security. Engineering with Purpose.**
+### Backend Developer | Cybersecurity Enthusiast
+
+**Building Systems. Understanding Security.**
 
 I build reliable backend systems and explore the security of modern digital infrastructure.
 
-My work and learning focus on backend engineering, database design, APIs, Linux, networking and practical cybersecurity.
+[![GitHub](https://img.shields.io/badge/GitHub-Derixona-181717?style=for-the-badge&logo=github)](https://github.com/Derixona)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/gabriel-ogaba-b62568365)
+
+</div>
 
 ---
 
-### Technologies & Tools
+## About Me
 
-| Category | Technologies |
-|---|---|
-| Languages | Go, Python |
-| Database | PostgreSQL |
-| Backend | REST APIs |
-| Operating Systems | Linux |
-| Networking | Network Fundamentals |
-| Cybersecurity | TryHackMe, Penetration Testing Practice |
+I'm a backend developer focused on building dependable server-side applications and understanding how modern systems operate.
 
-### Current Focus
+I'm developing my skills in backend engineering, databases, networking and practical cybersecurity.
+
+## Technologies & Tools
+
+**Languages**
+
+![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+
+**Backend & Database**
+
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![REST API](https://img.shields.io/badge/REST_APIs-2563EB?style=flat-square)
+
+**Systems & Security**
+
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
+![Networking](https://img.shields.io/badge/Networking-2563EB?style=flat-square)
+![TryHackMe](https://img.shields.io/badge/TryHackMe-212C42?style=flat-square&logo=tryhackme&logoColor=white)
+
+## Current Focus
 
 - Building backend applications with Go.
-- Strengthening Python programming skills.
-- Designing and working with REST APIs.
-- Understanding database architecture and PostgreSQL.
-- Practising networking and penetration testing.
+- Developing practical Python skills.
+- Working with PostgreSQL and database design.
+- Building and testing REST APIs.
+- Exploring Linux, networking and penetration testing.
 
-### Connect With Me ###
+## What I Believe
 
-- **GitHub:** [@Derixona](https://github.com/Derixona)
-- **LinkedIn:** [Ogaba Gabriel](https://www.linkedin.com/in/gabriel-ogaba-b62568365)
+> Good engineering is not just about making systems work. It's about understanding how they work, how they fail, and how to make them more reliable.
+
+## Connect With Me
+
 - **Email:** [gogaba70@gmail.com](mailto:gogaba70@gmail.com)
+- **LinkedIn:** [Gabriel Ogaba](https://www.linkedin.com/in/gabriel-ogaba-b62568365)
+- **GitHub:** [@Derixona](https://github.com/Derixona)
 
 ---
 
+<div align="center">
+
 *Building reliable systems. Exploring how to secure them.*
+
+</div>
