@@ -1,6 +1,6 @@
 <div align="center">
 
-# Ogaba Gabriel Eko’Owiocho
+# Ogaba Gabriel Eko
 
 ### Backend Developer | Cybersecurity Enthusiast
 
