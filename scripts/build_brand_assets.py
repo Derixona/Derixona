@@ -33,7 +33,7 @@ def build():
 <rect x="42" y="40" width="36" height="4" rx="2" fill="#0758e8"/>'''
     body += text(91, 48, 'BACKEND ENGINEERING / SECURITY', 15, BLUE, 700, 'letter-spacing="2"')
     body += text(42, 133, 'Ogaba Gabriel', 67, INK, 750, 'letter-spacing="-2.5"')
-    body += text(42, 204, 'Eko’Owiocho', 67, INK, 750, 'letter-spacing="-2.5"')
+    body += text(42, 204, 'Eko', 67, INK, 750, 'letter-spacing="-2.5"')
     body += text(44, 253, 'Backend Developer & Cybersecurity Enthusiast', 23, BLUE, 650)
     body += text(44, 299, 'I build reliable backend systems and explore', 21, '#34445f')
     body += text(44, 329, 'the security of modern digital infrastructure.', 21, '#34445f')
@@ -45,7 +45,7 @@ def build():
     for y, line, color in [(181, 'package main', '#8bb8ff'), (215, 'func buildSystem() {', '#f2f6ff'), (248, '  designWithCare()', '#c5d1e5'), (281, '  testAndImprove()', '#c5d1e5'), (314, '}', '#f2f6ff')]:
         body += text(774, y, line, 18, color, 500, 'font-family="Consolas,monospace"')
     body += text(758, 387, 'BUILD.', 16, BLUE, 750, 'letter-spacing="2"') + text(848, 387, 'SECURE.', 16, BLUE, 750, 'letter-spacing="2"') + text(968, 387, 'IMPROVE.', 16, BLUE, 750, 'letter-spacing="2"')
-    svg('banner.svg', 1200, 440, body, 'Ogaba Gabriel Eko’Owiocho — Backend Developer & Cybersecurity Enthusiast')
+    svg('banner.svg', 1200, 440, body, 'Ogaba Gabriel Eko — Backend Developer & Cybersecurity Enthusiast')
 
     for num, name, title, sub in [
         ('01', 'about', 'About me', 'THE PERSON BEHIND THE CODE'),
@@ -115,7 +115,7 @@ def build():
     mobile = '<rect x="1" y="1" width="598" height="508" rx="22" fill="#f7faff" stroke="#dce6f4"/>'
     mobile += text(30, 48, 'BACKEND ENGINEERING / SECURITY', 14, BLUE, 700, 'letter-spacing="1"')
     mobile += text(28, 121, 'Ogaba Gabriel', 57, INK, 750, 'letter-spacing="-2"')
-    mobile += text(28, 181, 'Eko’Owiocho', 57, INK, 750, 'letter-spacing="-2"')
+    mobile += text(28, 181, 'Eko', 57, INK, 750, 'letter-spacing="-2"')
     mobile += text(30, 230, 'Backend Developer &', 27, BLUE, 650)
     mobile += text(30, 264, 'Cybersecurity Enthusiast', 27, BLUE, 650)
     mobile += text(30, 320, 'I build reliable backend systems and', 22, '#34445f')
@@ -123,7 +123,7 @@ def build():
     mobile += text(30, 382, 'digital infrastructure.', 22, '#34445f')
     mobile += pill(30, 413, 'Go', 56, True) + pill(96, 413, 'Python', 86) + pill(192, 413, 'PostgreSQL', 126) + pill(328, 413, 'Linux', 78)
     mobile += text(30, 480, 'BUILD.   SECURE.   IMPROVE.', 14, BLUE, 700, 'letter-spacing="2"')
-    svg('banner-mobile.svg', 600, 510, mobile, 'Ogaba Gabriel Eko’Owiocho — Backend Developer & Cybersecurity Enthusiast')
+    svg('banner-mobile.svg', 600, 510, mobile, 'Ogaba Gabriel Eko — Backend Developer & Cybersecurity Enthusiast')
 
     mobile = f'<rect x="1" y="1" width="598" height="925" rx="18" fill="#ffffff" stroke="{LINE}"/>'
     for i, (_, title, mark, rows) in enumerate(columns):
