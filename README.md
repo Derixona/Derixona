@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/banner-mobile.svg">
-  <img src="assets/banner.svg" width="100%" alt="Ogaba Gabriel Eko’Owiocho — Backend Developer & Cybersecurity Enthusiast. I build reliable backend systems and explore the security of modern digital infrastructure.">
+  <img src="assets/banner.svg" width="100%" alt="Ogaba Gabriel Eko — Backend Developer & Cybersecurity Enthusiast. I build reliable backend systems and explore the security of modern digital infrastructure.">
 </picture>
 
 <br><br>
