@@ -10,6 +10,7 @@ school repository. Keep `README.md` at the repository root.
 - `assets/` — local SVG banners, numbered section headings, toolbox, four
   project cards, contact buttons, direction panel, stats and contribution graph.
 - `scripts/build_brand_assets.py` — rebuilds the static artwork.
+- `scripts/build_code_rain.py` — rebuilds the decorative blue terminal animation.
 - `scripts/update_activity.py` — refreshes the two data-driven SVGs from GitHub.
 - `.github/workflows/update-profile.yml` — refreshes activity daily and on demand.
 
@@ -106,6 +107,7 @@ After changing those:
 
 ```bash
 python3 scripts/build_brand_assets.py
+python3 scripts/build_code_rain.py
 python3 scripts/update_activity.py
 ```
 
@@ -115,3 +117,16 @@ never put a token in the README, command history or a committed file.
 
 CampusFlow is explicitly described as collaborative; no certifications,
 employment history or unverified security-lab accomplishments have been added.
+
+## Blue code-rain animation
+
+`assets/code-rain.svg` is a self-contained, CSS-animated SVG. It uses no
+JavaScript, external fonts or network requests. Streams fall from top to bottom
+in portfolio blues on a dark ink background. Reduced-motion preferences show a
+static arrangement through the `code-rain-static.svg` picture source (also
+covered by a media query inside the animated file). GitHub renders it as an image; clients that suppress SVG
+animation may show a still frame. It is decorative, not contribution activity.
+
+The real calendar remains in the expandable section below the animation. The
+activity workflow updates only the real stats/calendar files and cannot replace
+the animation. Run `python3 scripts/build_code_rain.py` after changing its design.

@@ -30,6 +30,23 @@ class ProfileTests(unittest.TestCase):
                     self.assertNotIn(element.tag.rsplit('}', 1)[-1], ['script', 'foreignObject'])
                     self.assertTrue(all(not key.lower().startswith('on') for key in element.attrib))
 
+    def test_code_rain_is_script_free_and_falls_downward(self):
+        svg = (ROOT / 'assets/code-rain.svg').read_text()
+        ET.fromstring(svg)
+        self.assertIn('transform: translateY(-420px)', svg)
+        self.assertIn('transform: translateY(375px)', svg)
+        self.assertIn('prefers-reduced-motion: reduce', svg)
+        self.assertIn('animation: none', svg)
+        self.assertNotIn('<script', svg)
+        self.assertNotIn('foreignObject', svg)
+        self.assertGreater(svg.count('class="stream"'), 30)
+        workflow = (ROOT / '.github/workflows/update-profile.yml').read_text()
+        self.assertNotIn('code-rain.svg', workflow)
+        fallback = (ROOT / 'assets/code-rain-static.svg').read_text()
+        ET.fromstring(fallback)
+        self.assertNotIn('animation: fall', fallback)
+        self.assertIn('srcset="assets/code-rain-static.svg"', (ROOT / 'README.md').read_text())
+
     def fixture_get(self, url):
         if '/repos?' in url:
             return json.dumps([{'fork': False, 'language': 'Go'}, {'fork': False, 'language': 'Python'}, {'fork': True, 'language': 'Rust'}])

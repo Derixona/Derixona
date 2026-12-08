@@ -91,9 +91,19 @@
 
 <br><br>
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/code-rain-static.svg">
+  <img src="assets/code-rain.svg" width="100%" alt="Animated blue code streams falling from top to bottom on a dark terminal background. Decorative artwork, not contribution statistics.">
+</picture>
+
+<details>
+<summary>View my real GitHub contribution calendar</summary>
+
 <a href="https://github.com/Derixona"><img src="assets/activity.svg" width="100%" alt="My GitHub contribution intensity calendar, refreshed from public GitHub data."></a>
 
-<p align="center"><sub>These are cached snapshots of public GitHub data, refreshed by this repository’s <a href="https://github.com/Derixona/Derixona/actions/workflows/update-profile.yml">profile workflow</a>. Language labels come from repository metadata.</sub></p>
+</details>
+
+<p align="center"><sub>The stats and expandable calendar are cached snapshots of public GitHub data, refreshed by this repository’s <a href="https://github.com/Derixona/Derixona/actions/workflows/update-profile.yml">profile workflow</a>. The blue code rain is decorative. Language labels come from repository metadata.</sub></p>
 
 <br>
 
