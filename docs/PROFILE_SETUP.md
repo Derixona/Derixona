@@ -8,10 +8,10 @@ school repository. Keep `README.md` at the repository root.
 
 - `README.md` — the profile content and links.
 - `assets/` — local SVG banners, numbered section headings, toolbox, four
-  project cards, contact buttons, direction panel, stats and contribution graph.
+  project cards, contact buttons, direction panel, repository stats.
 - `scripts/build_brand_assets.py` — rebuilds the static artwork.
 - `scripts/build_code_rain.py` — rebuilds the decorative blue terminal animation.
-- `scripts/update_activity.py` — refreshes the two data-driven SVGs from GitHub.
+- `scripts/update_activity.py` — refreshes the repository stats SVG from GitHub.
 - `.github/workflows/update-profile.yml` — refreshes activity daily and on demand.
 
 All artwork uses native SVG text and shapes: no external fonts, trackers, badge
@@ -81,16 +81,15 @@ the separately delivered `Derixona-README-before.md`; Git history also preserves
 The delivered SVGs already contain a real snapshot, so the README works without
 running Actions. After pushing:
 
-1. Open **Actions → Refresh profile activity → Run workflow**.
+1. Open **Actions → Refresh profile stats → Run workflow**.
 2. If GitHub asks you to enable Actions for this repository, enable it.
 3. The workflow uses the built-in `GITHUB_TOKEN`; no personal token is needed.
-4. It requests `contents: write` solely to commit the two refreshed SVGs.
+4. It requests `contents: write` solely to commit the refreshed stats SVG.
 5. Repository or organisation policies may prevent bot pushes. A blocked push
    leaves the last good images in place; inspect the Actions log.
 
 GitHub schedules are best-effort, can be delayed, and can be disabled on an
-inactive public repository. The on-demand button remains useful. The public
-calendar parser may need maintenance if GitHub changes its calendar markup.
+inactive public repository. The on-demand button remains useful. The stats renderer uses GitHub’s public API.
 Source failures cause the generator to exit before replacing the assets; it
 never fabricates counts. The artwork is a snapshot, not a real-time dashboard.
 Automated refresh commits can themselves contribute to GitHub's activity graph.
@@ -111,7 +110,7 @@ python3 scripts/build_code_rain.py
 python3 scripts/update_activity.py
 ```
 
-Both scripts use only Python's standard library. The activity updater makes
+All scripts use only Python's standard library. The activity updater makes
 public HTTPS requests. An optional local `GITHUB_TOKEN` raises the API rate limit;
 never put a token in the README, command history or a committed file.
 
@@ -127,6 +126,5 @@ static arrangement through the `code-rain-static.svg` picture source (also
 covered by a media query inside the animated file). GitHub renders it as an image; clients that suppress SVG
 animation may show a still frame. It is decorative, not contribution activity.
 
-The real calendar remains in the expandable section below the animation. The
-activity workflow updates only the real stats/calendar files and cannot replace
-the animation. Run `python3 scripts/build_code_rain.py` after changing its design.
+The duplicate calendar has been removed; GitHub already shows it natively. The
+workflow updates only the repository stats image and cannot replace the animation. Run `python3 scripts/build_code_rain.py` after changing its design.

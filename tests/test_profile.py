@@ -3,7 +3,6 @@ import importlib.util
 import json
 import tempfile
 import unittest
-from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch
 import re
@@ -50,9 +49,6 @@ class ProfileTests(unittest.TestCase):
     def fixture_get(self, url):
         if '/repos?' in url:
             return json.dumps([{'fork': False, 'language': 'Go'}, {'fork': False, 'language': 'Python'}, {'fork': True, 'language': 'Rust'}])
-        if url.endswith('/contributions'):
-            start = date(2025, 12, 7)
-            return ''.join(f'<td data-date="{start + timedelta(days=i)}" data-level="{i % 5}"></td>' for i in range(365))
         return json.dumps({'login': 'Derixona', 'public_repos': 3})
 
     def test_real_counts_and_nonfork_language_labels_are_used(self):
@@ -62,18 +58,23 @@ class ProfileTests(unittest.TestCase):
             self.assertIn('3 public repositories; 2 non-fork repositories', stats)
             self.assertIn('Go + Python', stats)
             self.assertNotIn('Rust', stats)
-            ET.parse(Path(folder) / 'activity.svg')
+            self.assertFalse((Path(folder) / 'activity.svg').exists())
 
-    def test_failed_calendar_keeps_last_good_assets(self):
+    def test_failed_api_keeps_last_good_stats(self):
         def broken_get(url):
-            return '<html>Unavailable</html>' if url.endswith('/contributions') else self.fixture_get(url)
+            raise RuntimeError('API unavailable')
         with tempfile.TemporaryDirectory() as folder, patch.object(activity, 'ASSETS', Path(folder)), patch.object(activity, 'get', broken_get):
-            for name in ['profile-stats.svg', 'activity.svg']:
-                (Path(folder) / name).write_text('previous artwork')
+            output = Path(folder) / 'profile-stats.svg'
+            output.write_text('previous artwork')
             with self.assertRaises(RuntimeError):
                 activity.main()
-            for name in ['profile-stats.svg', 'activity.svg']:
-                self.assertEqual((Path(folder) / name).read_text(), 'previous artwork')
+            self.assertEqual(output.read_text(), 'previous artwork')
+
+    def test_calendar_is_removed_and_cannot_be_regenerated(self):
+        self.assertFalse((ROOT / 'assets/activity.svg').exists())
+        self.assertNotIn('assets/activity.svg', (ROOT / 'README.md').read_text())
+        self.assertNotIn('/contributions', (ROOT / 'scripts/update_activity.py').read_text())
+        self.assertNotIn('assets/activity.svg', (ROOT / '.github/workflows/update-profile.yml').read_text())
 
 
 if __name__ == '__main__':
